@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunny Plot — a little gardening game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1>🌻 Sunny Plot</h1>
+    <p class="tagline">Plant it. Water it. Sell it. A 40-day garden.</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><span class="stat-label">Coins</span><span class="stat-value" id="coins">24c</span></div>
+    <div class="stat"><span class="stat-label">Day</span><span class="stat-value" id="day">Day 1 / 40</span></div>
+    <div class="stat"><span class="stat-label">Weather</span><span class="stat-value" id="weather">☀ Sunny</span></div>
+    <div class="stat goal-stat"><span class="stat-label" id="earned">Earned 0c / goal 150c</span>
+      <div class="goal-bar"><div class="goal-fill" id="goal"></div></div>
+    </div>
+    <button id="mute" class="mini-btn">🔊 Sound</button>
+    <button id="howto" class="mini-btn">How to play</button>
+  </div>
+</header>
+
+<section class="season-bar">
+  <div class="season-name" id="season-name">Spring · Day 1 of 10</div>
+  <div class="calendar" id="calendar"></div>
+  <div class="season-legend"><span><i style="background:#7ec850"></i>Spring</span><span><i style="background:#f2a541"></i>Summer</span><span><i style="background:#d97b2f"></i>Autumn</span><span><i style="background:#7fb2d9"></i>Winter</span></div>
+</section>
+
+<div id="help" class="help hidden">
+  <b>How to play:</b> Pick a seed packet (keys 1–6), click an empty bed to plant it.
+  Pick the <b>watering can</b> (Q) and click a planted bed to water it — damp soil keeps
+  crops growing into tomorrow. Ripe crops glow <b>READY!</b> — click with the hand (E) to
+  harvest, then <b>Sell</b> the basket for coins and buy more seeds.
+  Dry beds wilt after 2 thirsty days — clear them with the shovel (R).
+  Rain waters everything for free. Each season loves different crops:
+  tomatoes adore summer, pumpkins peak in autumn, radish and lettuce brave winter.
+  Earn <b>150 coins in 40 days</b> to win. <b>Space</b> ends the day.
+</div>
+
+<main class="layout">
+  <section class="garden-col">
+    <canvas id="garden" width="960" height="210"></canvas>
+    <div class="under-garden">
+      <div class="log" id="log"></div>
+      <button id="end-day" class="end-day">End Day ▶ &nbsp;<span class="key-hint">Space</span></button>
+    </div>
+  </section>
+
+  <aside class="side">
+    <section class="panel">
+      <h2>Tools — in your hand</h2>
+      <div id="tools" class="tools"></div>
+      <div class="can-row">
+        <div class="can-bar"><div class="can-fill" id="can-level"></div></div>
+        <span id="can-text">Water: 6/6</span>
+        <button id="refill" class="mini-btn">Refill at tap (free)</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Seed packets — click to pick</h2>
+      <div id="seeds" class="seeds"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Harvest basket</h2>
+      <div id="basket" class="basket"></div>
+      <div class="basket-foot">
+        <span id="basket-total">Total: 0c (0 items)</span>
+        <button id="sell" class="sell-btn">Sell all &nbsp;<span class="key-hint">S</span></button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Seed shop</h2>
+      <div id="shop" class="shop"></div>
+    </section>
+  </aside>
+</main>
+
+<footer class="foot">
+  <span>Sunny Plot — an original game. Art, names and sounds made for this garden; no assets borrowed.</span>
+  <button id="restart" class="mini-btn">Restart garden</button>
+</footer>
+
+<div id="overlay" class="overlay hidden">
+  <div class="overlay-card">
+    <h2>Season over!</h2>
+    <p id="final-text"></p>
+    <button id="play-again" class="end-day">Play again</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
